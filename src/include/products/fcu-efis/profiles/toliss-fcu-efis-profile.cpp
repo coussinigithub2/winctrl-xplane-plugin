@@ -202,7 +202,7 @@ const std::vector<std::string> &TolissFCUEfisProfile::displayDatarefs() const {
         "AirbusFBW/HDGdashed",
 
         "sim/cockpit/autopilot/altitude",
-        "toliss_airbus/pfdoutputs/general/ap_altitude_reference",
+        "toliss_airbus/pfdoutputs/general/ap_alt_target_value",
         "AirbusFBW/ALTmanaged",
 
         "sim/cockpit/autopilot/vertical_velocity",
@@ -367,7 +367,7 @@ void TolissFCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     }
 
     // Format FCU altitude display
-    float altitude = datarefManager->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
+    float altitude = datarefManager->getCached<float>("toliss_airbus/pfdoutputs/general/ap_alt_target_value");
     if (altitude >= 0) {
         int altInt = static_cast<int>(altitude);
         std::stringstream ss;
